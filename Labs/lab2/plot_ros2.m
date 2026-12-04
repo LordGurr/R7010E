@@ -1,6 +1,6 @@
 filename = 'uneven_wall_follow.gif';
 save_gif=false;
-for T= 1:10:length(out.theta.Time)
+for T= 1:100:length(out.theta.Time)
     t = out.theta.Time(T);
 
     k = find(out.points.Time==t);
