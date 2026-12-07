@@ -8,5 +8,5 @@ idx = randperm(total_points, min(500000, total_points));
 
 % Max som funkar utan att lagga för mycket: 500000
 
-% 3. Plot the 50 sampled points
+% 3. Plot the sampled points
 plot(all_x(idx), all_y(idx), 'o')
