@@ -4,7 +4,7 @@ all_y = reshape(points.Data(:, 2, :), [], 1);
 
 % 2. Pick 50 random indices from the entire pool of points
 total_points = numel(all_x);
-idx = randperm(total_points, min(500000, total_points));
+idx = randperm(total_points, min(5000, total_points));
 
 % Max som funkar utan att lagga för mycket: 500000
 
