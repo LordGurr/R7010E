@@ -1,6 +1,9 @@
 filename = 'uneven_wall_follow.gif';
 save_gif=false;
+
+%for T= 1:1:100
 for T= 1:10:length(theta.Time)
+
     t = theta.Time(T);
 
     k = find(points.Time==t);
@@ -18,26 +21,29 @@ for T= 1:10:length(theta.Time)
 
     quiver(x_arrow, y_arrow, u, v, 0.5, 'r', 'LineWidth', 1.5, 'MaxHeadSize', 0.5);
     hold on
-    a = line.Data(1,:,T);
-    b = line.Data(2,:,T);
-    c = line.Data(3,:,T);
-
-    x_line = linspace(x_arrow-5, x_arrow+5, 100);
-    y_line = -(a * x_line + c) / b;
-
-    plot(x_line, y_line, 'LineWidth', 2)
-    axis equal
+    if exist('line', 'var') == 1
+        a = line.Data(1,:,T);
+        b = line.Data(2,:,T);
+        c = line.Data(3,:,T);
+    
+        x_line = linspace(x_arrow-5, x_arrow+5, 100);
+        y_line = -(a * x_line + c) / b;
+    
+        plot(x_line, y_line, 'LineWidth', 2)
+    end
     xlim([x_arrow-10 x_arrow+10])
+    axis equal
     %ylim([-10 -6])
     hold off
-    %pause(0.01);
+    pause(0.01);
 
     % Capture current figure
-    frame = getframe(gcf);
-    im = frame2im(frame);
-    [imind, cm] = rgb2ind(im, 256);
+    
     if(save_gif)
         % Write to GIF
+        frame = getframe(gcf);
+        im = frame2im(frame);
+        [imind, cm] = rgb2ind(im, 256);
         if T == 1
             imwrite(imind, cm, filename, 'gif', ...
                 'LoopCount', inf, 'DelayTime', 0.01);

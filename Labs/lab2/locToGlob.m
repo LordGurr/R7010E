@@ -2,11 +2,8 @@ function [globalPoints, numValid] = localToGlobalPointCloud(poseStart, poseEnd, 
     % poseStart / poseEnd : [x y yaw] at the first / last beam of the scan
     %                       (e.g. odom at scan stamp and at stamp + scanTime)
     % scanTime            : duration of one full sweep [s] (LaserScan.scan_time)
-    % angleMin            : angle of first beam (LaserScan.angle_min), default 0
     %
     % Returns fixed-size N-by-2 matrix; invalid beams are NaN.
-
-    if nargin < 8, angleMin = 0; end
 
     r = double(ranges(:));
     n = numel(r);
@@ -16,7 +13,7 @@ function [globalPoints, numValid] = localToGlobalPointCloud(poseStart, poseEnd, 
     r(~valid) = NaN;
 
     % --- beam angles in sensor frame ---
-    angles = angleMin + (0:n-1)' * angleIncrement;
+    angles = (0:n-1)' * angleIncrement;
     localX = r .* cos(angles);
     localY = r .* sin(angles);
 

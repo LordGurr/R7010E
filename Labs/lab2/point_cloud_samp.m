@@ -1,6 +1,6 @@
 % 1. Flatten all scans (N x K) into single column vectors
-all_x = reshape(points.Data(:, 1, :), [], 1);
-all_y = reshape(points.Data(:, 2, :), [], 1);
+all_x = reshape(points.Data(:, 1, 50:end), [], 1);
+all_y = reshape(points.Data(:, 2, 50:end), [], 1);
 
 % 2. Pick 50 random indices from the entire pool of points
 total_points = numel(all_x);
