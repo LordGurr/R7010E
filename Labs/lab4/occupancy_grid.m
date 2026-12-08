@@ -1,0 +1,35 @@
+% 1. Select some random points
+all_x = reshape(points.Data(:, 1, 10:end), [], 1);
+all_y = reshape(points.Data(:, 2, 10:end), [], 1);
+total_points = numel(all_x);
+idx = randperm(total_points, min(50000, total_points));
+ptCloud = [all_x(idx) all_y(idx)];
+
+% Do KNN to clear out noise
+ptCloud = [ptCloud, zeros(size(ptCloud, 1), 1)];   % Pad Z with zeros
+ptCloud = pointCloud(ptCloud);
+
+% Remove stray points (adjust NumNeighbors and Threshold as needed)
+ptCloud = pcdenoise(ptCloud, 'NumNeighbors', 6, 'Threshold', 1.0);
+
+% Convert back to an N-by-2 array
+ptCloud = ptCloud.Location(:, 1:2);
+ptCloud = ptCloud(~any(isnan(ptCloud), 2), :); % Remove any NaNs
+
+% 2. Auto-size the occupancyMap to fit your 2D points
+margin = 1.0; % 1-meter padding
+xMin = floor(min(ptCloud(:,1)) - margin);
+xMax = ceil(max(ptCloud(:,1)) + margin);
+yMin = floor(min(ptCloud(:,2)) - margin);
+yMax = ceil(max(ptCloud(:,2)) + margin);
+
+resolution = 20; % Cells per meter (20 = 5 cm per cell)
+occGrid = occupancyMap(xMax - xMin, yMax - yMin, resolution);
+occGrid.GridLocationInWorld = [xMin, yMin];
+
+% 3. Mark points as occupied
+setOccupancy(occGrid, ptCloud, 1);
+
+% 4. Visualize
+figure;
+show(occGrid);
