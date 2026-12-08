@@ -1,16 +1,16 @@
 % Path planning
-start = [-3.0, 1.0, -pi];
-goal = [-2.0, 1.0, 0];
+start = [-3.0, 1.0, 0];
+goal = [5.5, -4.0, 0];
 
 
 % Inflate to decrease risk of crash
 inflatedMap = copy(occGrid);
-inflate(inflatedMap,0.001); 
+inflate(inflatedMap,0.1); 
 
 bounds = double([inflatedMap.XWorldLimits; inflatedMap.YWorldLimits; [-pi pi]]);
 
 ss = stateSpaceDubins(bounds);
-ss.MinTurningRadius = 0.1;
+ss.MinTurningRadius = 0.05;
 
 stateValidator = validatorOccupancyMap(ss); 
 stateValidator.Map = inflatedMap;
@@ -32,3 +32,5 @@ planner.GoalReachedFcn = @exampleHelperCheckIfGoal;
 
 rng default
 [pthObj,solnInfo] = plan(planner,start,goal);
+
+shortenedPath = shortenpath(pthObj,stateValidator);
