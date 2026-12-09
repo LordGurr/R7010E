@@ -36,7 +36,9 @@ for T= 1:1:length(theta.Time)
     
         plot(x_line, y_line, 'LineWidth', 2)
     end
-    xlim([x_arrow-10 x_arrow+10])
+    xlim([x_arrow-4 x_arrow+4])
+    ylim([y_arrow-4 y_arrow+4])
+
     axis equal
     %ylim([-10 -6])
     hold off
