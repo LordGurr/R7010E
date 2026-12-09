@@ -7,10 +7,15 @@ for T= 1:1:length(theta.Time)
     t = theta.Time(T);
 
     k = find(points.Time==t);
-    plot(points.Data(:,1,k),points.Data(:,2,k),'o')
+    try
+        plot(points.Data(:,1,k),points.Data(:,2,k),'o')
+    catch ME
+        disp('Error')
+    end
     hold on
     %plotPosHead(x,y,theta)
-    plot(x.Data, y.Data, 'b-', 'LineWidth', 1.5); 
+        plot(x.Data, y.Data, 'b-', 'LineWidth', 1.5); 
+
     hold on
     %k = find(theta.Time==t)
     psi_arrow = theta.Data(T);
