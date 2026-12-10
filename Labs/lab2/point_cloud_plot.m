@@ -8,13 +8,20 @@ for T= 1:1:length(theta.Time)
 
     k = find(points.Time==t);
     try
-        plot(points.Data(:,1,k),points.Data(:,2,k),'o')
+        %plot(points.Data(:,1,k),points.Data(:,2,k),'o')
+
+        map = occupancyMap(occGridGen.Data(:,:,T),15);
+
+        width  = diff(map.XWorldLimits);
+        height = diff(map.YWorldLimits);
+        map.GridLocationInWorld = [-width/2, -height/2];
+        show(map)
     catch ME
-        disp('Error')
+        warning('Error %s %s', ME.message)
     end
     hold on
     %plotPosHead(x,y,theta)
-        plot(x.Data, y.Data, 'b-', 'LineWidth', 1.5); 
+    plot(x.Data, y.Data, 'b-', 'LineWidth', 1.5); 
 
     hold on
     %k = find(theta.Time==t)
@@ -36,8 +43,8 @@ for T= 1:1:length(theta.Time)
     
         plot(x_line, y_line, 'LineWidth', 2)
     end
-    xlim([x_arrow-4 x_arrow+4])
-    ylim([y_arrow-4 y_arrow+4])
+    %xlim([x_arrow-4 x_arrow+4])
+    %ylim([y_arrow-4 y_arrow+4])
 
     axis equal
     %ylim([-10 -6])
