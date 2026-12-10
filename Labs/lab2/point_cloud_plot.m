@@ -2,7 +2,7 @@ filename = 'uneven_wall_follow.gif';
 save_gif=false;
 
 %for T= 1:1:100
-for T= 1:1:length(theta.Time)
+for T= 1:10:length(theta.Time)
 
     t = theta.Time(T);
 
