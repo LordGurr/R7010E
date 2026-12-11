@@ -2,21 +2,21 @@ filename = 'uneven_wall_follow.gif';
 save_gif=false;
 
 %for T= 1:1:100
-for T= 1:5:length(theta.Time)
+for T= 1:1:length(theta.Time)
 
     t = theta.Time(T);
 
     k = find(points.Time==t);
 
     try
-        %plot(points.Data(:,1,k),points.Data(:,2,k),'o')
+        plot(points.Data(:,1,k),points.Data(:,2,k),'o')
 
-        map = occupancyMap(occGridGen.Data(:,:,T),20);
+        %map = occupancyMap(occGridGen.Data(:,:,T),20);
 
-        width  = diff(map.XWorldLimits);
-        height = diff(map.YWorldLimits);
-        map.GridLocationInWorld = [-width/2, -height/2];
-        show(map)
+        %width  = diff(map.XWorldLimits);
+        %height = diff(map.YWorldLimits);
+        %map.GridLocationInWorld = [-width/2, -height/2];
+        %show(map)
     catch ME
         warning('Error %s %s', ME.message)
     end
@@ -44,10 +44,12 @@ for T= 1:5:length(theta.Time)
         x_line = linspace(x_arrow-5, x_arrow+5, 100);
         y_line = -(a * x_line + c) / b;
     
+        %plot(x_line+x_arrow, y_line+y_arrow, 'LineWidth', 2)
         plot(x_line, y_line, 'LineWidth', 2)
+
     end
-    %xlim([x_arrow-4 x_arrow+4])
-    %ylim([y_arrow-4 y_arrow+4])
+    xlim([x_arrow-3 x_arrow+3])
+    ylim([y_arrow-3 y_arrow+3])
     axis equal
     %ylim([-10 -6])
     hold off
