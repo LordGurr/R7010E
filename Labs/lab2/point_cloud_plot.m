@@ -2,7 +2,7 @@ filename = 'uneven_wall_follow.gif';
 save_gif=false;
 
 %for T= 1:1:100
-for T= 1:1:length(theta.Time)
+for T= 1:5:length(theta.Time)
 
     t = theta.Time(T);
 
@@ -45,7 +45,7 @@ for T= 1:1:length(theta.Time)
         y_line = -(a * x_line + c) / b;
     
         %plot(x_line+x_arrow, y_line+y_arrow, 'LineWidth', 2)
-        plot(x_line, y_line, 'LineWidth', 2)
+        %plot(x_line, y_line, 'LineWidth', 2)
 
     end
     xlim([x_arrow-3 x_arrow+3])
