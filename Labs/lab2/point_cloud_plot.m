@@ -1,5 +1,5 @@
-filename = 'uneven_wall_follow.gif';
-save_gif=false;
+filename = 'irl_occ.gif';
+save_gif=true;
 
 %for T= 1:1:100
 for T= 1:5:length(theta.Time)
@@ -9,18 +9,18 @@ for T= 1:5:length(theta.Time)
     k = find(points.Time==t);
 
     try
-        plot(points.Data(:,1,k),points.Data(:,2,k),'o')
+        %plot(points.Data(:,1,k),points.Data(:,2,k),'o')
 
-        %map = occupancyMap(occGridGen.Data(:,:,T),20);
+        map = occupancyMap(occGridGen.Data(:,:,T),20);
 
-        %width  = diff(map.XWorldLimits);
-        %height = diff(map.YWorldLimits);
-        %map.GridLocationInWorld = [-width/2, -height/2];
-        %show(map)
+        width  = diff(map.XWorldLimits);
+        height = diff(map.YWorldLimits);
+        map.GridLocationInWorld = [-width/2, -height/2];
+        show(map)
+        hold on
     catch ME
         warning('Error %s %s', ME.message)
     end
-    hold on
     %plotPosHead(x,y,theta)
     plot(x.Data, y.Data, 'b-', 'LineWidth', 1.5); 
     hold on
