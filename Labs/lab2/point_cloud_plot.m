@@ -10,7 +10,7 @@ for T= 1:3:length(theta.Time)
     try
         %plot(points.Data(:,1,k),points.Data(:,2,k),'o')
 
-        map = occupancyMap(occGridGen.Data(:,:,T),20);
+        map = occupancyMap(occGridGen.Data(:,:,T),20q);
 
         width  = diff(map.XWorldLimits);
         height = diff(map.YWorldLimits);
