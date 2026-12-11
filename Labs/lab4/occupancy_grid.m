@@ -2,7 +2,11 @@
 all_x = reshape(points.Data(:, 1, 10:end), [], 1);
 all_y = reshape(points.Data(:, 2, 10:end), [], 1);
 total_points = numel(all_x);
+<<<<<<< HEAD
 idx = randperm(total_points, min(100000, total_points));
+=======
+idx = randperm(total_points, min(50000, total_points));
+>>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
 ptCloud = [all_x(idx) all_y(idx)];
 
 % Do KNN to clear out noise
@@ -33,6 +37,7 @@ setOccupancy(occGrid, ptCloud, 1);
 % Mark all others as free
 occStatus = checkOccupancy(occGrid);          % 0 = free, 1 = occupied, -1 = unknown
 [rows, cols] = find(occStatus == -1);
+<<<<<<< HEAD
 removeOutsideBounds=false;
 if(removeOutsideBounds)
     xy = grid2world(occGrid, [rows, cols]);
@@ -43,6 +48,15 @@ if(removeOutsideBounds)
 else
     setOccupancy(occGrid, [rows, cols], 0, 'grid'); % set unknown cells to free (0)
 end
+=======
+% Convert grid indices to world [x, y] coordinates
+xy = grid2world(occGrid, [rows, cols]);
+
+% Keep only points where y <= 3 (leaving y > 3 as unknown)
+validIdx = xy(:, 2) <= 3;
+setOccupancy(occGrid, xy(validIdx, :), 0);
+
+>>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
 % Visualize
 figure;
 show(occGrid);
