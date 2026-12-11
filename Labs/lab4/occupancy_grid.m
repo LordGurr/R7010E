@@ -3,7 +3,11 @@ all_x = reshape(points.Data(:, 1, 10:end), [], 1);
 all_y = reshape(points.Data(:, 2, 10:end), [], 1);
 total_points = numel(all_x);
 <<<<<<< HEAD
+<<<<<<< HEAD
 idx = randperm(total_points, min(100000, total_points));
+=======
+idx = randperm(total_points, min(50000, total_points));
+>>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
 =======
 idx = randperm(total_points, min(50000, total_points));
 >>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
@@ -38,6 +42,7 @@ setOccupancy(occGrid, ptCloud, 1);
 occStatus = checkOccupancy(occGrid);          % 0 = free, 1 = occupied, -1 = unknown
 [rows, cols] = find(occStatus == -1);
 <<<<<<< HEAD
+<<<<<<< HEAD
 removeOutsideBounds=false;
 if(removeOutsideBounds)
     xy = grid2world(occGrid, [rows, cols]);
@@ -49,6 +54,8 @@ else
     setOccupancy(occGrid, [rows, cols], 0, 'grid'); % set unknown cells to free (0)
 end
 =======
+=======
+>>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
 % Convert grid indices to world [x, y] coordinates
 xy = grid2world(occGrid, [rows, cols]);
 
@@ -56,6 +63,9 @@ xy = grid2world(occGrid, [rows, cols]);
 validIdx = xy(:, 2) <= 3;
 setOccupancy(occGrid, xy(validIdx, :), 0);
 
+<<<<<<< HEAD
+>>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
+=======
 >>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
 % Visualize
 figure;

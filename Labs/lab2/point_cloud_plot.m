@@ -3,7 +3,11 @@ save_gif=false;
 
 %for T= 1:1:100
 <<<<<<< HEAD
+<<<<<<< HEAD
 for T= 1:3:length(theta.Time)
+=======
+for T= 1:10:length(theta.Time)
+>>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
 =======
 for T= 1:10:length(theta.Time)
 >>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
@@ -11,6 +15,7 @@ for T= 1:10:length(theta.Time)
     t = theta.Time(T);
 
     k = find(points.Time==t);
+<<<<<<< HEAD
 <<<<<<< HEAD
     try
         %plot(points.Data(:,1,k),points.Data(:,2,k),'o')
@@ -29,10 +34,15 @@ for T= 1:10:length(theta.Time)
     plot(x.Data, y.Data, 'b-', 'LineWidth', 1.5); 
 
 =======
+=======
+>>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
     plot(points.Data(:,1,k),points.Data(:,2,k),'o')
     hold on
     %plotPosHead(x,y,theta)
     plot(x.Data, y.Data, 'b-', 'LineWidth', 1.5); 
+<<<<<<< HEAD
+>>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
+=======
 >>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
     hold on
     %k = find(theta.Time==t)
@@ -55,9 +65,13 @@ for T= 1:10:length(theta.Time)
         plot(x_line, y_line, 'LineWidth', 2)
     end
 <<<<<<< HEAD
+<<<<<<< HEAD
     %xlim([x_arrow-4 x_arrow+4])
     %ylim([y_arrow-4 y_arrow+4])
 
+=======
+    xlim([x_arrow-10 x_arrow+10])
+>>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
 =======
     xlim([x_arrow-10 x_arrow+10])
 >>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af

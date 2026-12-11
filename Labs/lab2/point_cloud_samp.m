@@ -12,7 +12,11 @@ idx = randperm(total_points, min(50000, total_points));
 axis equal
 plot(all_x(idx), all_y(idx), 'o')
 <<<<<<< HEAD
+<<<<<<< HEAD
 axis equal
+=======
+axis equal
+>>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
 =======
 axis equal
 >>>>>>> 0fae3d5b37dd33b6ebedfcaeeaeec69db55e39af
